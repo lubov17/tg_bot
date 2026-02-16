@@ -1,0 +1,49 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.datingbot'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Telegram Bot API
+    implementation 'org.telegram:telegrambots:6.9.7.1'
+
+    // MySQL Connector
+    implementation 'mysql:mysql-connector-java:8.0.33'
+
+    // HikariCP для пула соединений
+    implementation 'com.zaxxer:HikariCP:5.0.1'
+
+    // JSON processing
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+
+    // Logging
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    implementation 'ch.qos.logback:logback-classic:1.4.11'
+
+    // Config
+    implementation 'com.typesafe:config:1.4.2'
+}
+
+application {
+    mainClass = 'com.datingbot.Main'
+}
+
+tasks.named('jar') {
+    manifest {
+        attributes(
+                'Main-Class': 'com.datingbot.Main'
+        )
+    }
+}
